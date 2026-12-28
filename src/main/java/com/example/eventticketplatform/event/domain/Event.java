@@ -1,6 +1,6 @@
 package com.example.eventticketplatform.event.domain;
 
-import com.example.eventticketplatform.ticket.domain.TicketType;
+import com.example.eventticketplatform.ticket.domain.Entities.TicketType;
 import com.example.eventticketplatform.user.domain.User;
 import jakarta.persistence.*;
 import lombok.*;
