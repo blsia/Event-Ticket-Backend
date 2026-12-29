@@ -19,6 +19,7 @@ public class SecurityConfig {
     throws Exception{
         http.authorizeHttpRequests(authorize ->
                 authorize
+                        .requestMatchers(HttpMethod.GET, "/api/v1/published-events/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/health", "/health").permitAll()
                         .anyRequest().authenticated())
                 .csrf(AbstractHttpConfigurer::disable)

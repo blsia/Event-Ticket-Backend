@@ -1,19 +1,10 @@
 package com.example.eventticketplatform.event.Mapper;
 
 import com.example.eventticketplatform.event.domain.Event;
-import com.example.eventticketplatform.event.domain.dtos.CreateEventRequestDto;
-import com.example.eventticketplatform.event.domain.dtos.CreateEventResponseDto;
-import com.example.eventticketplatform.event.domain.dtos.GetEventDetailsResponseDto;
-import com.example.eventticketplatform.event.domain.dtos.ListEventResponseDto;
-import com.example.eventticketplatform.event.domain.dtos.UpdateEventRequestDto;
-import com.example.eventticketplatform.event.domain.dtos.UpdateEventResponseDto;
+import com.example.eventticketplatform.event.domain.dtos.*;
 import com.example.eventticketplatform.ticket.domain.CreateEventRequest;
 import com.example.eventticketplatform.ticket.domain.CreateTicketTypeRequest;
-import com.example.eventticketplatform.ticket.domain.Dtos.CreateTicketTypeRequestDto;
-import com.example.eventticketplatform.ticket.domain.Dtos.CreateTicketTypeResponseDto;
-import com.example.eventticketplatform.ticket.domain.Dtos.GetEventTicketTypeResponseDto;
-import com.example.eventticketplatform.ticket.domain.Dtos.ListEventTicketTypeResponseDto;
-import com.example.eventticketplatform.ticket.domain.Dtos.UpdateTicketTypesRequestDto;
+import com.example.eventticketplatform.ticket.domain.Dtos.*;
 import com.example.eventticketplatform.ticket.domain.Entities.TicketType;
 import com.example.eventticketplatform.ticket.domain.UpdateEventRequest;
 import com.example.eventticketplatform.ticket.domain.UpdateTicketTypesRequest;
@@ -42,5 +33,11 @@ public interface EventMapper {
     GetEventDetailsResponseDto toGetEventDetailsResponseDto(Event event);
 
     UpdateEventResponseDto toUpdateEventResponsDto(Event event);
+
+    ListPublishedEventResponseDTo toListPublishedEventDto(Event event);
+
+    GetPublishedEventDetailsTicketTypeResponseDto toGetPublishedEventDetailsTicketTypeResponseDto(TicketType ticketType);
+
+    GetPublishedEventDetailsResponseDto toGetPublishedEventDetailsResponseDto(Event event);
 }
 

@@ -5,6 +5,7 @@ import com.example.eventticketplatform.common.exception.EventUpdateException;
 import com.example.eventticketplatform.common.exception.TicketTypeNotFoundException;
 import com.example.eventticketplatform.common.exception.UserNotFoundException;
 import com.example.eventticketplatform.event.domain.Event;
+import com.example.eventticketplatform.event.domain.EventStatus;
 import com.example.eventticketplatform.event.repository.EventRepository;
 import com.example.eventticketplatform.event.service.EventService;
 import com.example.eventticketplatform.ticket.domain.CreateEventRequest;
@@ -138,6 +139,21 @@ public class EventServiceImpl implements EventService {
     @Transactional
     public void deleteEventForOrganizer(UUID organizerId, UUID id) {
         getEventForOrganizer(organizerId, id).ifPresent(eventRepository::delete);
+    }
+
+    @Override
+    public Page<Event> ListPublishedEvents(Pageable pageable) {
+        return eventRepository.findByStatus(EventStatus.PUBLISHED, pageable);
+    }
+
+    @Override
+    public Page<Event> searchPublishedEvents(String query, Pageable pageable) {
+       return  eventRepository.searchEvents(query, pageable);
+    }
+
+    @Override
+    public Optional<Event> getPublishedEvents(UUID id) {
+        return eventRepository.findByIdAndStatus(id , EventStatus.PUBLISHED);
     }
 
     private void applyTicketTypeFields(TicketType target, UpdateTicketTypesRequest source) {

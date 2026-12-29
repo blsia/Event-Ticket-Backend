@@ -57,7 +57,7 @@ Lalu build dan jalankan Spring Boot:
 ```
 
 Konfigurasi default ada di `src/main/resources/application.properties`:
-- `spring.datasource.url=jdbc:postgresql://localhost:5432/postgres` (`postgres` / `Postgres`)
+- `spring.datasource.url=jdbc:postgresql://localhost:6432/postgres?prepareThreshold=0` (via PgBouncer; `postgres` / `Postgres`)
 - `spring.security.oauth2.resourceserver.jwt.issuer-uri=http://localhost:9090/realms/event-tiket-platform`
 
 Nilai bisa di-override lewat argumen atau environment variable. Contoh menjalankan dengan H2 in-memory (tanpa Postgres) namun tetap memakai issuer Keycloak:
