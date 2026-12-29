@@ -1,7 +1,7 @@
 package com.example.eventticketplatform.ticket.service;
 
-import com.example.eventticketplatform.ticket.domain.Dtos.TicketValidationResponseDto;
-import com.example.eventticketplatform.ticket.domain.Entities.TicketValidationMethod;
+import com.example.eventticketplatform.ticket.web.dto.TicketValidationResponseDto;
+import com.example.eventticketplatform.ticket.domain.TicketValidationMethod;
 
 import java.util.UUID;
 

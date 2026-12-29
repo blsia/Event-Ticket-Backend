@@ -1,12 +1,12 @@
 package com.example.eventticketplatform.ticket.web;
 
-import com.example.eventticketplatform.QrCode.Service.QrCodeService;
 import com.example.eventticketplatform.common.exception.TicketNotFoundException;
-import com.example.eventticketplatform.ticket.domain.Dtos.TicketDetailsDto;
-import com.example.eventticketplatform.ticket.domain.Dtos.TicketSummaryDto;
-import com.example.eventticketplatform.ticket.domain.Entities.Ticket;
-import com.example.eventticketplatform.ticket.Mapper.TicketMapper;
-import com.example.eventticketplatform.ticket.repository.TicketRepository;
+import com.example.eventticketplatform.ticket.domain.Ticket;
+import com.example.eventticketplatform.ticket.service.QrCodeService;
+import com.example.eventticketplatform.ticket.service.TicketService;
+import com.example.eventticketplatform.ticket.web.dto.TicketDetailsDto;
+import com.example.eventticketplatform.ticket.web.dto.TicketSummaryDto;
+import com.example.eventticketplatform.ticket.web.TicketMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -27,7 +27,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class TicketController {
 
-    private final TicketRepository ticketRepository;
+    private final TicketService ticketService;
     private final TicketMapper ticketMapper;
     private final QrCodeService qrCodeService;
 
@@ -38,7 +38,7 @@ public class TicketController {
     ) {
         UUID userId = UUID.fromString(jwt.getSubject());
         return ResponseEntity.ok(
-                ticketRepository.findByPurchaserId(userId, pageable)
+                ticketService.listTickets(userId, pageable)
                         .map(ticketMapper::toSummaryDto)
         );
     }
@@ -48,10 +48,7 @@ public class TicketController {
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable UUID ticketId
     ) {
-        Ticket ticket = ticketRepository.findById(ticketId)
-                .orElseThrow(() -> new TicketNotFoundException(
-                        String.format("Ticket with id '%s' not found", ticketId))
-                );
+        Ticket ticket = ticketService.getTicketById(ticketId);
         return ResponseEntity.ok(ticketMapper.toDto(ticket));
     }
 

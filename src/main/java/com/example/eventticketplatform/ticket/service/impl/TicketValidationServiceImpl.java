@@ -1,14 +1,14 @@
 package com.example.eventticketplatform.ticket.service.impl;
 
-import com.example.eventticketplatform.QrCode.Repositories.QrCodeRepository;
-import com.example.eventticketplatform.ticket.domain.Dtos.TicketValidationResponseDto;
-import com.example.eventticketplatform.ticket.domain.Entities.QrCode;
-import com.example.eventticketplatform.ticket.domain.Entities.Ticket;
-import com.example.eventticketplatform.ticket.domain.Entities.TicketValidation;
-import com.example.eventticketplatform.ticket.domain.Entities.TicketValidationMethod;
-import com.example.eventticketplatform.ticket.domain.Entities.TicketValidationStatus;
+import com.example.eventticketplatform.ticket.domain.QrCode;
+import com.example.eventticketplatform.ticket.domain.Ticket;
+import com.example.eventticketplatform.ticket.domain.TicketValidation;
+import com.example.eventticketplatform.ticket.domain.TicketValidationMethod;
+import com.example.eventticketplatform.ticket.domain.TicketValidationStatus;
+import com.example.eventticketplatform.ticket.repository.QrCodeRepository;
 import com.example.eventticketplatform.ticket.repository.TicketRepository;
 import com.example.eventticketplatform.ticket.service.TicketValidationService;
+import com.example.eventticketplatform.ticket.web.dto.TicketValidationResponseDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

@@ -9,7 +9,7 @@ import com.example.eventticketplatform.event.domain.EventStatus;
 import com.example.eventticketplatform.event.repository.EventRepository;
 import com.example.eventticketplatform.event.service.EventService;
 import com.example.eventticketplatform.ticket.domain.CreateEventRequest;
-import com.example.eventticketplatform.ticket.domain.Entities.TicketType;
+import com.example.eventticketplatform.ticket.domain.TicketType;
 import com.example.eventticketplatform.ticket.domain.UpdateEventRequest;
 import com.example.eventticketplatform.ticket.domain.UpdateTicketTypesRequest;
 import com.example.eventticketplatform.user.domain.User;

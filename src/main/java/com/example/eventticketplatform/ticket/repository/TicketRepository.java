@@ -1,6 +1,6 @@
 package com.example.eventticketplatform.ticket.repository;
 
-import com.example.eventticketplatform.ticket.domain.Entities.Ticket;
+import com.example.eventticketplatform.ticket.domain.Ticket;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

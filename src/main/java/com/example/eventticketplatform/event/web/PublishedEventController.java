@@ -1,6 +1,6 @@
 package com.example.eventticketplatform.event.web;
 
-import com.example.eventticketplatform.event.Mapper.EventMapper;
+import com.example.eventticketplatform.event.web.EventMapper;
 import com.example.eventticketplatform.event.domain.Event;
 import com.example.eventticketplatform.event.domain.dtos.GetPublishedEventDetailsResponseDto;
 import com.example.eventticketplatform.event.domain.dtos.ListPublishedEventResponseDTo;

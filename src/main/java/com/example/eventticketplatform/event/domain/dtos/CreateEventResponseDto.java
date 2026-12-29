@@ -1,7 +1,7 @@
 package com.example.eventticketplatform.event.domain.dtos;
 
 import com.example.eventticketplatform.event.domain.EventStatus;
-import com.example.eventticketplatform.ticket.domain.Dtos.CreateTicketTypeResponseDto;
+import com.example.eventticketplatform.ticket.web.dto.CreateTicketTypeResponseDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

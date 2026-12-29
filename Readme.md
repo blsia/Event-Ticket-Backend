@@ -1,13 +1,37 @@
 # Event-Ticket-Platform
 
-Backend Spring Boot (Java 27) untuk platform tiket event. Arsitektur mengikuti `Modular.md`.
+Backend Spring Boot (Java 27) untuk platform tiket event. Arsitektur mengikuti `Modular.md`: Pragmatic Feature-Based Monolith dengan package lowercase `com.example.eventticketplatform` dan struktur per domain (`domain`, `repository`, `service`, `web`).
 
-## Day 1
-- Struktur **Pragmatic Feature-Based Monolith**: `common`, `user`, `event`, `ticket` (tiap domain punya `domain`, `repository`, `service`, `web`).
-- Package lowercase `com.example.eventticketplatform`; `EventStatus` di `event.domain`, `User` di `user.domain`.
-- Entitas JPA & relasi lintas domain (`@ManyToOne` LAZY): `Event`–`User`/`TicketType`, `TicketType`–`Event`, `Ticket`–`TicketType`/`User`, `QrCode`/`TicketValidation`–`Ticket`, join table user–event.
-- Setup: Maven, Spring Data JPA, Security, PostgreSQL/H2, `docker-compose.yaml` (Postgres, Keycloak, Adminer).
-- Build `./mvnw -q -DskipTests compile` sukses. Endpoint ticket dan QR code tersedia (`ticket.web`, `ticket.service`, `ticket.repository`, `QrCode.Service`).
+## Struktur Proyek
+
+```
+com.example.eventticketplatform
+├── EventTicketPlatformApplication.java
+│
+├── common/                                # Shared utilities, global exception handlers, security config
+│   ├── config/
+│   ├── controller/
+│   ├── exception/
+│   └── security/
+│
+├── user/                                  # [DOMAIN] User Management & Auth
+│   ├── domain/                            # Entities (User), Enums
+│   ├── repository/                        # UserRepository
+│   ├── service/                           # UserService
+│   └── web/                               # UserController & DTOs
+│
+├── event/                                 # [DOMAIN] Event Management
+│   ├── domain/                            # Entities (Event), Enums (EventStatus)
+│   ├── repository/                        # EventRepository
+│   ├── service/                           # EventService
+│   └── web/                               # EventController & DTOs
+│
+└── ticket/                                # [DOMAIN] Ticketing, QR Codes & Validation
+    ├── domain/                            # Entities & Enums (Ticket, TicketType, TicketStatus, QrCode, QrCodeStatus, TicketValidation, TicketValidationMethod, TicketValidationStatus)
+    ├── repository/                        # TicketRepository, QrCodeRepository
+    ├── service/                           # TicketService, QrCodeService, TicketValidationService
+    └── web/                               # TicketController & DTOs
+```
 
 ## Cara Menjalankan Aplikasi
 
@@ -98,7 +122,6 @@ Buka http://localhost:5173. Vite mem-proxy `/api` ke `http://localhost:8080` (`f
 ### Endpoint Tiket & QR Code (membutuhkan Bearer JWT)
 
 - `GET /api/v1/tickets` — daftar tiket milik user (mendukung `Pageable`, `page`/`size`)
-- `GET /api/v1/tickets/{ticketId}` — detail tiket (termasuk event, harga, deskkripsi, tanggal)
+- `GET /api/v1/tickets/{ticketId}` — detail tiket (termasuk event, harga, deskripsi, tanggal)
 - `GET /api/v1/tickets/{ticketId}/qr-codes` — ambil gambar QR code tiket (PNG)
 - `POST /api/v1/ticket-validations` — validasi tiket (`{ "id": "<ticket-id>", "method": "QR_SCAN|MANUAL" }`)
-

@@ -1,9 +1,9 @@
 package com.example.eventticketplatform.ticket.web;
 
-import com.example.eventticketplatform.ticket.domain.Dtos.TicketValidationRequestDto;
-import com.example.eventticketplatform.ticket.domain.Dtos.TicketValidationResponseDto;
-import com.example.eventticketplatform.ticket.domain.Entities.TicketValidationMethod;
+import com.example.eventticketplatform.ticket.domain.TicketValidationMethod;
 import com.example.eventticketplatform.ticket.service.TicketValidationService;
+import com.example.eventticketplatform.ticket.web.dto.TicketValidationRequestDto;
+import com.example.eventticketplatform.ticket.web.dto.TicketValidationResponseDto;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

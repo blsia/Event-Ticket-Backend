@@ -3,7 +3,7 @@ package com.example.eventticketplatform.event.web;
 import com.example.eventticketplatform.event.domain.Event;
 import com.example.eventticketplatform.event.domain.EventStatus;
 import com.example.eventticketplatform.event.service.EventService;
-import com.example.eventticketplatform.ticket.domain.Entities.TicketType;
+import com.example.eventticketplatform.ticket.domain.TicketType;
 import com.example.eventticketplatform.ticket.domain.UpdateEventRequest;
 import com.example.eventticketplatform.user.repository.UserRepository;
 import org.junit.jupiter.api.Test;

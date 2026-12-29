@@ -2,7 +2,7 @@ package com.example.eventticketplatform.event.domain.dtos;
 
 import com.example.eventticketplatform.event.domain.EventStatus;
 import com.example.eventticketplatform.ticket.domain.CreateTicketTypeRequest;
-import com.example.eventticketplatform.ticket.domain.Dtos.CreateTicketTypeRequestDto;
+import com.example.eventticketplatform.ticket.web.dto.CreateTicketTypeRequestDto;
 import com.example.eventticketplatform.user.domain.User;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
