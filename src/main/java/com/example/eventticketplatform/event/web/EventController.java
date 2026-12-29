@@ -8,7 +8,6 @@ import com.example.eventticketplatform.event.domain.dtos.GetEventDetailsResponse
 import com.example.eventticketplatform.event.domain.dtos.ListEventResponseDto;
 import com.example.eventticketplatform.event.domain.dtos.UpdateEventRequestDto;
 import com.example.eventticketplatform.event.domain.dtos.UpdateEventResponseDto;
-import com.example.eventticketplatform.event.repository.EventRepository;
 import com.example.eventticketplatform.event.service.EventService;
 import com.example.eventticketplatform.ticket.domain.CreateEventRequest;
 import com.example.eventticketplatform.ticket.domain.UpdateEventRequest;
@@ -77,7 +76,7 @@ public class EventController {
         UpdateEventRequest updateEventRequest = eventMapper.fromDto(updateEventRequestDto);
         Event updatedEvent = eventService.updateEventForOrganizer(userId, eventId, updateEventRequest);
 
-        UpdateEventResponseDto updateEventResponseDto = eventMapper.toUpdateEventResponsDto(updatedEvent);
+        UpdateEventResponseDto updateEventResponseDto = eventMapper.toUpdateEventResponseDto(updatedEvent);
 
         return ResponseEntity.ok(updateEventResponseDto);
     }

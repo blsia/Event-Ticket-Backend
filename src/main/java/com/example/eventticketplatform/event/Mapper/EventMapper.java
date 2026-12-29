@@ -32,7 +32,7 @@ public interface EventMapper {
 
     GetEventDetailsResponseDto toGetEventDetailsResponseDto(Event event);
 
-    UpdateEventResponseDto toUpdateEventResponsDto(Event event);
+    UpdateEventResponseDto toUpdateEventResponseDto(Event event);
 
     ListPublishedEventResponseDTo toListPublishedEventDto(Event event);
 
