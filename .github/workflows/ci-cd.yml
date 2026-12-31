@@ -69,9 +69,6 @@ jobs:
     name: Frontend - Lint & Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: frontend
     steps:
       # Repo ini memakai object format SHA-256, sedangkan git di runner
       # actions/checkout masih SHA-1 ("mismatched algorithms"), jadi source
@@ -93,12 +90,15 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
+        working-directory: frontend
         run: npm ci
 
       - name: Lint
+        working-directory: frontend
         run: npm run lint
 
       - name: Build
+        working-directory: frontend
         run: npm run build
 
       - name: Upload frontend build
