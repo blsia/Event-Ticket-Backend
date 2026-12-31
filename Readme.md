@@ -1,5 +1,7 @@
 # Event-Ticket-Platform
 
+[![CI/CD](https://github.com/blsia/Event-Ticket-Backend-Spring-Boot/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/blsia/Event-Ticket-Backend-Spring-Boot/actions/workflows/ci-cd.yml)
+
 Backend Spring Boot (Java 27) untuk platform tiket event. Arsitektur mengikuti `Modular.md`: Pragmatic Feature-Based Monolith dengan package lowercase `com.example.eventticketplatform` dan struktur per domain (`domain`, `repository`, `service`, `web`).
 
 ## Struktur Proyek
@@ -106,11 +108,39 @@ Tes memakai `src/test/resources/application.properties` (H2 in-memory, `ddl-auto
 
 ```bash
 cd frontend
-npm install
+npm ci --legacy-peer-deps
 npm run dev
 ```
 
 Buka http://localhost:5173. Vite mem-proxy `/api` ke `http://localhost:8080` (`frontend/vite.config.ts`), dan OIDC client mengarah ke `http://localhost:9090/realms/event-tiket-platform` dengan `client_id: event-ticket-platform-app` (`frontend/src/main.tsx`). Untuk mock data tanpa backend: `npm run mocks` (json-server di port 3000).
+
+## CI/CD (GitHub Actions)
+
+Workflow ada di `.github/workflows/ci-cd.yml` dan berjalan otomatis pada:
+
+- push ke `main`
+- tag `v*` (misalnya `v1.0.0`)
+- pull request ke `main`
+- manual lewat tab **Actions** → **CI/CD** → **Run workflow**
+
+| Job | Isi |
+| --- | --- |
+| Backend - Test & Build | JDK 27 (Temurin), `./mvnw -B -ntp verify` (test + package), upload artifact JAR dan laporan surefire |
+| Frontend - Lint & Build | Node.js 24, `npm ci --legacy-peer-deps`, `npm run lint`, `npm run build`, upload artifact `frontend/dist` |
+| Docker - Build & Push | Build image dari `Dockerfile`; push ke GHCR hanya saat push ke `main` atau tag `v*`; PR hanya build tanpa push |
+
+Image yang dipublikasikan:
+
+```bash
+docker pull ghcr.io/blsia/event-ticket-backend-spring-boot:latest
+```
+
+Tag image: `latest` (default branch), nama branch, nama tag (`v1.0.0`), dan short SHA. Push image memakai `GITHUB_TOKEN` bawaan dengan permission `packages: write`, jadi tidak perlu secret tambahan.
+
+Catatan:
+
+- Repo ini memakai object format Git SHA-256, sedangkan `actions/checkout` di runner GitHub masih SHA-1. Karena itu workflow mengambil source lewat GitHub tarball API.
+- Tahap deploy ke server belum ada di workflow; CI/CD saat ini berhenti di publish image ke GHCR.
 
 ### Endpoint utama (membutuhkan Bearer JWT)
 
