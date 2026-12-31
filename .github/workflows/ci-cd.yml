@@ -91,7 +91,8 @@ jobs:
 
       - name: Install dependencies
         working-directory: frontend
-        run: npm ci
+        # react-day-picker@8 belum mendeklarasikan peer React 19
+        run: npm ci --legacy-peer-deps
 
       - name: Lint
         working-directory: frontend
